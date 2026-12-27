@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tectonic</title>
+  <meta name="description" content="Offline writing and LaTeX editor for Windows, Android, macOS, iOS, and Linux." />
+  <meta name="theme-color" content="#3A5A42" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+</head>
+<body class="p-0 m-0">
+  <div id="tectonic-shell" class="tectonic-app theme-warm">
+    <div id="app-root" class="h-full flex flex-col min-w-0 overflow-hidden"></div>
+    <div id="print-container"></div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

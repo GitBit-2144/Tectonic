@@ -1,0 +1,8 @@
+[package]
+name = "tectonic-core"
+version = "1.0.0"
+edition = "2021"
+description = "Cross-platform filesystem, snapshot, and TeX engine backend for Tectonic."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

@@ -1,0 +1,369 @@
+@import "tailwindcss";
+* { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       EARTHLY DESIGN TOKENS (Scoped on .tectonic-app, never overriding :root)
+       ===================================================================== */
+    .tectonic-app.theme-warm {
+      --t-bg: #F3EDE2;
+      --t-sidebar: #EAE2D2;
+      --t-content: #F9F5ED;
+      --t-card: #FCF9F3;
+      --t-card-elev: #FFFFFF;
+      --t-border: #D6CBB7;
+      --t-border-soft: #E5DBC8;
+      --t-hover: #E1D8C6;
+      --t-fg: #2A231C;
+      --t-muted: #6C5F50;
+      --t-placeholder: #968978;
+      --t-primary: #3A5A42;
+      --t-primary-hover: #2E4834;
+      --t-primary-fg: #FAF6EE;
+      --t-sage-soft: #E3EBE3;
+      --t-accent: #AD5D40;
+      --t-accent-hover: #964E34;
+      --t-accent-soft: #F1E1D8;
+      --t-ochre: #966B22;
+      --t-ochre-soft: #F3E9D4;
+      --t-err: #A53C2D;
+      --t-err-soft: #F4DFDC;
+      --t-slate: #4A6370;
+      --t-paper-stage: #E6DDD0;
+    }
+
+    .tectonic-app.theme-light {
+      --t-bg: #F6F6F4;
+      --t-sidebar: #EFEFEC;
+      --t-content: #FAFAF8;
+      --t-card: #FFFFFF;
+      --t-card-elev: #FFFFFF;
+      --t-border: #DDDCD6;
+      --t-border-soft: #EAEAE5;
+      --t-hover: #E9E9E4;
+      --t-fg: #1E1E1C;
+      --t-muted: #62625B;
+      --t-placeholder: #8E8E85;
+      --t-primary: #2F5038;
+      --t-primary-hover: #243F2C;
+      --t-primary-fg: #FFFFFF;
+      --t-sage-soft: #E8EFE9;
+      --t-accent: #9E563B;
+      --t-accent-hover: #87472F;
+      --t-accent-soft: #F3E8E3;
+      --t-ochre: #8C6520;
+      --t-ochre-soft: #F4EDE0;
+      --t-err: #A63A2E;
+      --t-err-soft: #F5E3E1;
+      --t-slate: #455B66;
+      --t-paper-stage: #EBEBE7;
+    }
+
+    .tectonic-app.theme-dark {
+      --t-bg: #161513;
+      --t-sidebar: #1D1B18;
+      --t-content: #1A1815;
+      --t-card: #221F1B;
+      --t-card-elev: #2A2621;
+      --t-border: #38332C;
+      --t-border-soft: #2D2923;
+      --t-hover: #2E2A24;
+      --t-fg: #ECE7DE;
+      --t-muted: #A19788;
+      --t-placeholder: #736A5D;
+      --t-primary: #729B79;
+      --t-primary-hover: #84AC8B;
+      --t-primary-fg: #121712;
+      --t-sage-soft: #222C23;
+      --t-accent: #CE8062;
+      --t-accent-hover: #DB9073;
+      --t-accent-soft: #33231D;
+      --t-ochre: #CFA24F;
+      --t-ochre-soft: #2E2618;
+      --t-err: #DD6E5E;
+      --t-err-soft: #34201C;
+      --t-slate: #8DAEC0;
+      --t-paper-stage: #12110F;
+    }
+
+    .tectonic-app {
+      background: var(--t-bg);
+      color: var(--t-fg);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Subtle earthly scrollbars */
+    .tectonic-app ::-webkit-scrollbar { width: 8px; height: 8px; }
+    .tectonic-app ::-webkit-scrollbar-track { background: transparent; }
+    .tectonic-app ::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--t-muted) 28%, transparent);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .tectonic-app ::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--t-muted) 52%, transparent);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    /* Token utilities */
+    .t-bg { background: var(--t-bg); }
+    .t-sidebar { background: var(--t-sidebar); }
+    .t-content { background: var(--t-content); }
+    .t-card { background: var(--t-card); border: 1px solid var(--t-border); }
+    .t-card-soft { background: var(--t-card); border: 1px solid var(--t-border-soft); }
+    .t-border-b { border-bottom: 1px solid var(--t-border-soft); }
+    .t-border-t { border-top: 1px solid var(--t-border-soft); }
+    .t-border-r { border-right: 1px solid var(--t-border-soft); }
+    .t-border-l { border-left: 1px solid var(--t-border-soft); }
+    .t-text-muted { color: var(--t-muted); }
+    .t-text-primary { color: var(--t-primary); }
+    .t-text-accent { color: var(--t-accent); }
+    .t-text-ochre { color: var(--t-ochre); }
+    .t-text-err { color: var(--t-err); }
+    .t-btn-primary {
+      background: var(--t-primary);
+      color: var(--t-primary-fg);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .t-btn-primary:hover { background: var(--t-primary-hover); }
+    .t-btn-accent {
+      background: var(--t-accent);
+      color: #fff;
+      transition: background-color 0.15s ease;
+    }
+    .t-btn-accent:hover { background: var(--t-accent-hover); }
+    .t-btn-ghost {
+      background: transparent;
+      color: var(--t-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .t-btn-ghost:hover { background: var(--t-hover); color: var(--t-fg); }
+    .t-btn-soft {
+      background: var(--t-card);
+      color: var(--t-fg);
+      border: 1px solid var(--t-border);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .t-btn-soft:hover { background: var(--t-hover); }
+    .t-input {
+      background: var(--t-content);
+      color: var(--t-fg);
+      border: 1px solid var(--t-border);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .t-input:focus {
+      border-color: var(--t-primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-primary) 18%, transparent);
+    }
+    .t-pill-sage { background: var(--t-sage-soft); color: var(--t-primary); }
+    .t-pill-clay { background: var(--t-accent-soft); color: var(--t-accent); }
+    .t-pill-ochre { background: var(--t-ochre-soft); color: var(--t-ochre); }
+    .t-pill-err { background: var(--t-err-soft); color: var(--t-err); }
+
+    /* LaTeX Syntax-Highlighted Code Editor */
+    .tex-editor-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      overflow: hidden;
+      background: var(--t-content);
+    }
+    .tex-gutter {
+      flex-shrink: 0;
+      width: 48px;
+      padding: 14px 8px 14px 4px;
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.65;
+      color: var(--t-placeholder);
+      background: color-mix(in srgb, var(--t-sidebar) 55%, transparent);
+      border-right: 1px solid var(--t-border-soft);
+      user-select: none;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+    .tex-code-area { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+    .tex-highlight, .tex-textarea {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 14px 18px 80px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.65;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+      border: 0;
+      outline: none;
+      background: transparent;
+    }
+    .tex-highlight { pointer-events: none; color: var(--t-fg); z-index: 1; }
+    .tex-textarea {
+      color: transparent;
+      caret-color: var(--t-fg);
+      resize: none;
+      z-index: 2;
+      -webkit-text-fill-color: transparent;
+    }
+    .tex-textarea::selection {
+      background: color-mix(in srgb, var(--t-primary) 26%, transparent);
+      -webkit-text-fill-color: transparent;
+    }
+    .tok-cmd { color: var(--t-slate); font-weight: 600; }
+    .tok-env { color: var(--t-accent); font-weight: 600; }
+    .tok-math { color: var(--t-primary); }
+    .tok-comment { color: var(--t-placeholder); font-style: italic; }
+    .tok-opt { color: var(--t-ochre); }
+    .tok-err-line { display: inline-block; min-width: 100%; background: var(--t-err-soft); }
+
+    /* Inline code X-ray box in Learn mode */
+    .xray-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: color-mix(in srgb, var(--t-sidebar) 65%, var(--t-content));
+      border: 1px solid var(--t-border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+
+    /* Typeset PDF Paper Styles */
+    .pdf-stage { background: var(--t-paper-stage); }
+    .pdf-sheet {
+      font-family: Georgia, "Times New Roman", "Liberation Serif", serif;
+      line-height: 1.64;
+      box-shadow: 0 10px 32px rgba(42, 35, 28, 0.14), 0 1px 4px rgba(42, 35, 28, 0.08);
+      border-radius: 3px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .pdf-sheet.paper-white { background: #FFFEFA; color: #241F1A; }
+    .pdf-sheet.paper-sepia { background: #F5EEDF; color: #2B231A; }
+    .pdf-sheet.paper-night { background: #1D1A16; color: #EAE2D4; border: 1px solid #3D362D; }
+
+    .pdf-sheet h1.doc-title { font-size: 1.65em; font-weight: 700; text-align: center; line-height: 1.25; margin: 0 0 0.45em; }
+    .pdf-sheet .doc-author { text-align: center; font-size: 1.02em; margin: 0 0 0.15em; }
+    .pdf-sheet .doc-date { text-align: center; font-size: 0.9em; opacity: 0.72; margin: 0 0 1.4em; }
+    .pdf-sheet .doc-abstract { margin: 0 auto 1.4em; padding: 0 1.6em; font-size: 0.91em; line-height: 1.55; text-align: justify; }
+    .pdf-sheet .doc-abstract-title { text-align: center; font-weight: 700; font-size: 0.95em; margin-bottom: 0.35em; }
+    .pdf-sheet h2.sec-h { font-size: 1.24em; font-weight: 700; margin: 1.35em 0 0.45em; line-height: 1.3; }
+    .pdf-sheet h3.subsec-h { font-size: 1.06em; font-weight: 700; margin: 1.05em 0 0.35em; }
+    .pdf-sheet h4.subsubsec-h { font-size: 0.98em; font-weight: 700; font-style: italic; margin: 0.85em 0 0.25em; }
+    .pdf-sheet p.doc-p { margin: 0 0 0.7em; text-align: justify; hyphens: auto; }
+    .pdf-sheet ul.doc-ul { list-style: disc; margin: 0.4em 0 0.8em 1.5em; padding: 0; }
+    .pdf-sheet ol.doc-ol { list-style: decimal; margin: 0.4em 0 0.8em 1.5em; padding: 0; }
+    .pdf-sheet li { margin-bottom: 0.25em; }
+    .pdf-sheet blockquote.doc-quote { margin: 0.8em 1.6em; padding-left: 1em; border-left: 3px solid rgba(180, 96, 66, 0.55); font-style: italic; opacity: 0.92; }
+    .pdf-sheet pre.doc-verbatim { font-family: ui-monospace, Menlo, monospace; font-size: 0.84em; background: rgba(108, 95, 80, 0.11); padding: 0.7em 0.9em; border-radius: 5px; overflow-x: auto; margin: 0.8em 0; }
+    .pdf-sheet .doc-thm { margin: 0.9em 0; padding: 0.6em 0.9em; border-left: 3px solid rgba(58, 90, 66, 0.72); background: rgba(58, 90, 66, 0.06); font-style: italic; }
+    .pdf-sheet .doc-thm strong { font-style: normal; }
+    .pdf-sheet .doc-proof { margin: 0.8em 0; }
+    .pdf-sheet .doc-proof .qed { float: right; opacity: 0.8; }
+    .pdf-sheet table.doc-table { border-collapse: collapse; margin: 0.45em auto; font-size: 0.9em; min-width: 58%; }
+    .pdf-sheet table.doc-table th, .pdf-sheet table.doc-table td { padding: 0.35em 0.78em; text-align: left; }
+    .pdf-sheet table.doc-table.booktabs thead th { border-top: 2px solid currentColor; border-bottom: 1px solid currentColor; font-weight: 700; }
+    .pdf-sheet table.doc-table.booktabs tbody tr:last-child td { border-bottom: 2px solid currentColor; }
+    .pdf-sheet table.doc-table.grid-lines th, .pdf-sheet table.doc-table.grid-lines td { border: 1px solid currentColor; }
+    .pdf-sheet .doc-caption { font-size: 0.86em; text-align: center; margin-top: 0.45em; opacity: 0.86; }
+    .pdf-sheet .doc-cite { color: #3A5A42; }
+    .pdf-sheet.paper-night .doc-cite { color: #8FC098; }
+    .pdf-sheet .doc-ref { color: #9E5238; }
+    .pdf-sheet.paper-night .doc-ref { color: #E0987B; }
+    .pdf-sheet .doc-ref-missing { color: #B43F2F; font-weight: 700; }
+    .pdf-sheet .doc-sync-block { border-radius: 4px; padding: 2px 4px; margin: -2px -4px; transition: background-color 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .pdf-sheet .doc-sync-block:hover { background: rgba(180, 96, 66, 0.08); }
+    .pdf-sheet .doc-sync-block.sync-active { background: rgba(214, 165, 79, 0.28); box-shadow: 0 0 0 2px rgba(159, 112, 33, 0.45); }
+    .pdf-sheet .doc-toc { margin: 1em 0 1.4em; padding: 0.7em 1em; border-top: 1px solid rgba(108,95,80,0.3); border-bottom: 1px solid rgba(108,95,80,0.3); font-size: 0.92em; }
+    .pdf-sheet .doc-bib-item { padding-left: 2.2em; text-indent: -2.2em; font-size: 0.88em; margin-bottom: 0.45em; line-height: 1.5; }
+
+    /* Beamer slide card (earthly moss header) */
+    .beamer-slide {
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 26px rgba(42, 35, 28, 0.16);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .beamer-header { background: #3A5A42; color: #FAF6EE; padding: 12px 22px; font-size: 1.15em; font-weight: 700; }
+    .beamer-body { flex: 1; padding: 18px 24px; display: flex; flex-direction: column; justify-content: center; font-size: 0.95em; line-height: 1.55; }
+    .beamer-footer { display: flex; justify-content: space-between; padding: 6px 20px; font-size: 0.72em; background: rgba(58, 90, 66, 0.1); border-top: 1px solid rgba(108, 95, 80, 0.2); opacity: 0.8; }
+
+    /* Pure-CSS LaTeX Math Typesetting */
+    .tex-math { font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+    .tex-math .m-rm, .tex-math .m-op { font-style: normal; }
+    .tex-math .m-bf { font-weight: 700; font-style: normal; }
+    .tex-math .m-bb { font-family: Georgia, serif; font-weight: 700; font-style: normal; letter-spacing: -0.04em; }
+    .tex-math .m-cal { font-family: "Brush Script MT", "Apple Chancery", Georgia, serif; font-style: italic; font-size: 1.08em; }
+    .tex-math-display { display: flex; align-items: center; justify-content: center; position: relative; margin: 0.85em 0; padding: 0.35em 2.8em; overflow-x: auto; font-size: 1.08em; white-space: normal; text-align: center; }
+    .tex-math-display .eq-num { position: absolute; right: 4px; font-style: normal; font-size: 0.88em; opacity: 0.78; }
+    .m-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.16em; font-size: 0.86em; line-height: 1.1; }
+    .m-frac > .m-num { padding: 0 0.25em 0.12em; border-bottom: 1px solid currentColor; }
+    .m-frac > .m-den { padding: 0.12em 0.25em 0; }
+    .m-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 0.08em; }
+    .m-sqrt-sign { font-style: normal; font-size: 1.08em; line-height: 1; margin-right: 0.04em; }
+    .m-sqrt-body { border-top: 1px solid currentColor; padding: 0.04em 0.18em 0; line-height: 1.15; }
+    .m-bigop { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.14em; line-height: 1; }
+    .m-bigop .m-op-sym { font-style: normal; font-size: 1.35em; line-height: 0.98; }
+    .m-bigop .m-lim-top, .m-bigop .m-lim-bot { font-size: 0.65em; line-height: 1.1; font-style: normal; }
+    .m-accent { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.9; vertical-align: middle; }
+    .m-accent .m-acc-mark { font-size: 0.72em; line-height: 0.6; font-style: normal; }
+    .m-matrix { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 0.18em; }
+    .m-matrix table { border-collapse: collapse; margin: 0 2px; }
+    .m-matrix td { padding: 0.12em 0.42em; text-align: center; }
+    .m-delim-b { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; position: relative; }
+    .m-delim-b::before, .m-delim-b::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+    .m-delim-b::before { left: 0; } .m-delim-b::after { right: 0; }
+    .m-delim-p { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 9px / 50%; padding: 0 3px; }
+    .m-delim-v { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; padding: 0 3px; }
+    .m-delim-c { border-left: 2px solid currentColor; padding-left: 4px; }
+    .m-sup, .m-sub { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    .m-sup { top: -0.52em; } .m-sub { bottom: -0.26em; }
+
+    /* Diff highlights */
+    .diff-add { background: var(--t-sage-soft); }
+    .diff-del { background: var(--t-err-soft); }
+
+    /* Split resize handle */
+    .split-handle { width: 5px; cursor: col-resize; background: transparent; flex-shrink: 0; transition: background-color 0.15s; }
+    .split-handle:hover, .split-handle.dragging { background: color-mix(in srgb, var(--t-accent) 45%, transparent); }
+
+    /* Write mode block — clean, quiet document feel */
+    .w-block {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .w-block:hover, .w-block:focus-within {
+      background: var(--t-card);
+      border-color: var(--t-border-soft);
+    }
+
+    /* Print only the compiled PDF */
+    @media print {
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      #app-root > *:not(#print-container) { display: none !important; }
+      #print-container { display: block !important; background: #fff !important; }
+      .pdf-sheet { box-shadow: none !important; border: 0 !important; background: #fff !important; color: #000 !important; width: 100% !important; max-width: none !important; padding: 0 !important; }
+    }
+    #print-container { display: none; }

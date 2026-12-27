@@ -1,0 +1,15 @@
+{
+  "appId": "app.tectonic.editor",
+  "appName": "Tectonic",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#F3EDE2",
+  "android": {
+    "backgroundColor": "#F3EDE2",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#F3EDE2",
+    "contentInset": "automatic"
+  }
+}
